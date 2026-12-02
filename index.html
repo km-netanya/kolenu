@@ -450,7 +450,7 @@ footer small{display:block;margin-top:14px;color:#8d8781}
           </select>
         </label>
         <label>פרטים<textarea id="fm"></textarea></label>
-        <a class="btn fill" id="send" href="https://wa.me/972545431510" style="justify-content:center">שליחה בוואטסאפ</a>
+        <a class="btn fill" id="send" href="https://wa.me/972527690821" style="justify-content:center">שליחה בוואטסאפ</a>
         <p class="note">ההודעה נפתחת בוואטסאפ, מוכנה לשליחה למערכת. אפשר גם להתקשר: 050-4147007.</p>
       </form>
     </div>
@@ -647,7 +647,7 @@ const f=['#fn','#fp','#ft','#fm'].map(s=>$(s));
 function msg(){
   const [n,p,t,m]=f.map(x=>x.value.trim());
   const txt=`שלום למערכת קולנו,\nנושא: ${t}\nשם: ${n}\nטלפון: ${p}`+(m?`\n\n${m}`:'');
-  $('#send').href='https://wa.me/972545431510?text='+encodeURIComponent(txt);
+  $('#send').href='https://wa.me/972527690821?text='+encodeURIComponent(txt);
 }
 f.forEach(x=>x.addEventListener('input',msg));msg();
 $('#form').addEventListener('submit',e=>e.preventDefault());

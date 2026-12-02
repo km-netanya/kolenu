@@ -92,7 +92,9 @@ nav a:hover{background:#0002}
 .iss[aria-pressed=true] img{border-color:var(--yel);opacity:1}
 .iss:hover img{opacity:1}
 .viewer{position:relative;margin-top:14px}
-.book{max-width:920px;margin:0 auto;padding:10px 0 6px;outline:none}
+.book{max-width:920px;margin:0 auto;padding:10px 0 6px;outline:none;overflow:hidden;contain:paint;touch-action:pan-y}
+.viewer{overflow:hidden}
+html,body{overflow-x:hidden}
 .book canvas{display:block;filter:drop-shadow(0 18px 26px #000a)}
 .book:empty{display:none}
 .flip.mob{transform:scaleX(-1);touch-action:pan-y}

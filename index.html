@@ -180,6 +180,7 @@ details p{margin:0 0 12px;color:var(--soft)}
 .est{font-family:"Secular One";font-size:clamp(30px,4vw,40px);color:var(--red2);line-height:1.15}
 .est small{display:block;font-family:Heebo;font-size:15px;color:var(--soft);font-weight:500}
 .osum .btn{justify-content:center}
+.osum .note.warn{color:var(--red2);font-weight:700}
 .err{color:var(--red2);font-weight:700;margin:0;min-height:0}
 .err:empty{display:none}
 @media(max-width:820px){.ogrid{grid-template-columns:1fr}.osum{position:static}.row2{grid-template-columns:1fr}}
@@ -762,13 +763,15 @@ function text(e){
   const v=id=>o(id).value.trim();
   const pk=o('o_pack').selectedOptions[0].textContent.trim(),sz=o('o_size').selectedOptions[0].textContent.trim();
   return `הזמנת פרסום – ידיעון קהילתי קולנו\n\nעסק: ${v('o_biz')}\nאיש קשר: ${v('o_name')}\nטלפון: ${v('o_phone')}`+(v('o_mail')?`\nמייל: ${v('o_mail')}`:'')+
-   `\n\nחבילה: ${pk}\nגודל ומיקום: ${sz}\nהתחלה: ${o('o_when').value}\nמודעה: ${o('o_ad').value}\nהערכת מחיר: ${e.txt}${/₪/.test(e.txt)?' + מע"מ':''} (${e.sub})`+(v('o_note')?`\n\nהערות: ${v('o_note')}`:'');
+   `\n\nחבילה: ${pk}\nגודל ומיקום: ${sz}\nהתחלה: ${o('o_when').value}\nמודעה: ${o('o_ad').value}\nהערכת מחיר: ${e.txt}${/₪/.test(e.txt)?' + מע"מ':''} (${e.sub})`+(o('o_ad').selectedIndex===1?'\n(לא כולל עיצוב המודעה – המחיר הסופי בהתאם)':'')+(v('o_note')?`\n\nהערות: ${v('o_note')}`:'');
 }
 function upd(){
   if(['o_biz','o_name','o_phone'].every(id=>o(id).value.trim()))o('o_err').textContent='';
   const e=calc();
   o('o_est').innerHTML='';const b=document.createElement('span');b.textContent=e.txt;const sm=document.createElement('small');sm.textContent=e.sub;o('o_est').append(b,sm);
-  o('o_estn').textContent=/₪/.test(e.txt)?'הערכה בלבד, לא כולל מע"מ. המחיר הסופי ייקבע באישור ההזמנה.':'';
+  const des=o('o_ad').selectedIndex===1;
+  o('o_estn').textContent=(/₪/.test(e.txt)?'הערכה בלבד, לא כולל מע"מ. המחיר הסופי ייקבע באישור ההזמנה.':'')+(des?' המחיר אינו סופי: עלות עיצוב המודעה תתווסף בהתאם להיקף העבודה.':'');
+  o('o_estn').classList.toggle('warn',des);
   const t=text(e);
   o('o_wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
   o('o_em').href='mailto:'+MAIL+'?subject='+encodeURIComponent('הזמנת פרסום – '+(o('o_biz').value.trim()||'קולנו'))+'&body='+encodeURIComponent(t);

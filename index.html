@@ -156,6 +156,10 @@ details p{margin:0 0 12px;color:var(--soft)}
 .mail h3{font-size:24px;margin:6px 0 4px}.mail p{margin:0;color:var(--soft)}
 .mail .excl{background:#151515;border-color:#151515;color:#fff}.mail .excl p{color:#d9d3cd}
 @media(max-width:760px){.mail{grid-template-columns:1fr}}
+.biggest{margin-top:18px;background:var(--red);color:#fff;border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.biggest strong{font-family:"Secular One";font-weight:400;font-size:clamp(24px,3vw,32px)}
+.biggest span{font-size:17px}
+
 
 .lb{position:fixed;inset:0;z-index:100;background:#111;display:flex;flex-direction:column;color:#fff}
 .lb[hidden]{display:none}
@@ -243,13 +247,13 @@ footer small{display:block;margin-top:14px;color:#8d8781}
 <section class="band hero">
   <div class="wrap hgrid">
     <div>
-      <span class="kick">בפיקוח רבני העיר שליט"א</span> <span class="kick alt">ההפצה הרחבה בציבור החרדי והדתי בנתניה</span>
+      <span class="kick">בפיקוח רבני העיר שליט"א</span> <span class="kick alt">כמות ההפצה הגדולה ביותר בציבור החרדי והדתי בנתניה</span>
       <h1>ידיעון קהילתי <b>קולנו</b></h1>
       <p class="sub">המקומון הוותיק והמוכר ביותר בציבור החרדי והדתי בנתניה</p>
       <p class="lead">מאמר מערכת, חדשות מקומיות וחדשות הקהילה, ופרסומות שמותאמות לציבור החרדי. גיליון חדש בכל שבוע לקראת שבת.</p>
       <ul class="facts">
         <li><strong>1080</strong><span>גיליונות עד היום</span></li>
-        <li><strong>אלפי עותקים</strong><span>בדיוור ישיר, ועוד מעל 300 בתי כנסת ומרכזים מסחריים</span></li>
+        <li><strong>אלפי עותקים</strong><span>בדיוור ישיר, ועוד מעל 300 בתי כנסת, מקוואות ומרכזים מסחריים</span></li>
         <li><strong>כל שבוע</strong><span>לקראת שבת קודש</span></li>
       </ul>
       <div class="ctas">
@@ -312,10 +316,10 @@ footer small{display:block;margin-top:14px;color:#8d8781}
 <section class="band" id="why">
   <div class="wrap">
     <h2>למה לפרסם בקולנו</h2>
-    <p class="lead">ההפצה הרחבה בציבור החרדי והדתי בנתניה: בבתי הכנסת, במרכזים המסחריים ועד תיבת הדואר.</p>
+    <p class="lead">כמות ההפצה הגדולה ביותר בציבור החרדי והדתי בנתניה: בדיוור ישיר עד תיבת הדואר, בבתי הכנסת, במקוואות ובמרכזים המסחריים.</p>
     <div class="why">
       <div><strong>1080 גיליונות</strong><h3>הוותיק והמוכר ביותר</h3><p>המקומון הוותיק והמוכר ביותר בציבור החרדי והדתי בנתניה. הקוראים מכירים אותו וסומכים עליו.</p></div>
-      <div><strong>אלפי עותקים</strong><h3>דיוור ישיר ובתי כנסת</h3><p>אלפי עותקים בדיוור ישיר לתיבות הדואר, ועוד מעל 300 בתי כנסת ומרכזים מסחריים בנתניה והסביבה.</p></div>
+      <div><strong>אלפי עותקים</strong><h3>דיוור ישיר, בתי כנסת ומקוואות</h3><p>אלפי עותקים בדיוור ישיר לתיבות הדואר, ועוד מעל 300 בתי כנסת, מקוואות ומרכזים מסחריים בנתניה והסביבה.</p></div>
       <div><strong>מגיע לכולם</strong><h3>גם למי שלא ברשתות</h3><p>חלק גדול מהקוראים לא גולשים ברשתות החברתיות. כאן הם רואים את העסק שלכם.</p></div>
       <div><strong>צבע מלא</strong><h3>מודעה שבולטת</h3><p>כל עמודי העיתון בצבע מלא, וחבילות שמורידות את המחיר לכל פרסום.</p></div>
     </div>
@@ -325,9 +329,10 @@ footer small{display:block;margin-top:14px;color:#8d8781}
       <ul class="chips"><li class="main">נתניה</li><li>יישובי עמק חפר</li><li>כפר יונה</li><li>אבן יהודה</li><li>ועוד יישובים בסביבה</li></ul>
     </div>
     <div class="mail">
-      <div><h3>עד תיבת הדואר</h3><p>מעבר לבתי הכנסת ולמרכזים המסחריים, קולנו מחולק גם בתיבות הדואר בריכוזים החרדיים בנתניה.</p></div>
-      <div class="excl"><span class="kick">בלעדי</span><h3>קריית צאנז</h3><p>בקריית צאנז אנחנו העיתון הבלעדי בתיבות הדואר, בפיקוח רבני הקריה.</p></div>
+      <div><h3>עד תיבת הדואר</h3><p>מעבר לבתי הכנסת, למקוואות ולמרכזים המסחריים, קולנו מחולק גם בתיבות הדואר בריכוזים החרדיים בנתניה.</p></div>
+      <div class="excl"><span class="kick">בלעדי</span><h3>קריית צאנז</h3><p>המקומון החרדי והנקי ביותר בעיר, והיחיד שמופץ בדיוור ישיר גם בקריית צאנז, בפיקוח רבני הקריה.</p></div>
     </div>
+    <div class="biggest"><strong>כמות ההפצה הגדולה ביותר</strong><span>קולנו הוא המקומון עם כמות ההפצה הגדולה ביותר לציבור החרדי והדתי בנתניה ובכפר יונה.</span></div>
   </div>
 </section>
 
@@ -426,7 +431,7 @@ footer small{display:block;margin-top:14px;color:#8d8781}
     <div id="faq">
       <h2>שאלות נפוצות</h2>
       <details open><summary>מתי יוצא העיתון?</summary><p>קולנו נסגר לדפוס בימי רביעי ומופץ בימי חמישי, כל שבוע, לקראת שבת.</p></details>
-      <details><summary>איפה אפשר למצוא את העיתון?</summary><p>אלפי עותקים מחולקים בדיוור ישיר לתיבות הדואר, ועוד יותר מ-300 בתי כנסת ומרכזים מסחריים, בעיקר בנתניה, וגם ביישובי עמק חפר, בכפר יונה, באבן יהודה ובסביבה. הדיוור הישיר מגיע לריכוזים החרדיים בנתניה, ובקריית צאנז אנחנו העיתון הבלעדי בתיבות הדואר, בפיקוח רבני הקריה.</p></details>
+      <details><summary>איפה אפשר למצוא את העיתון?</summary><p>אלפי עותקים מחולקים בדיוור ישיר לתיבות הדואר, ועוד יותר מ-300 בתי כנסת, מקוואות ומרכזים מסחריים, בעיקר בנתניה, וגם ביישובי עמק חפר, בכפר יונה, באבן יהודה ובסביבה. הדיוור הישיר מגיע לריכוזים החרדיים בנתניה, ובקריית צאנז אנחנו העיתון הבלעדי בתיבות הדואר, בפיקוח רבני הקריה.</p></details>
       <details><summary>איך שולחים ידיעה, שמחה או כתבה?</summary><p>שלחו לכתובת המערכת yk@yedionk.co.il או בטופס שבעמוד. אפשר גם בדואר לת.ד. 16 נתניה.</p></details>
       <details><summary>איך מפרסמים?</summary><p>המחירון המלא נמצא בסעיף הפרסום. פנו למערכת בנייד 050-4147007, בוואטסאפ 054-5431510 או במייל yk@yedionk.co.il. העיתון נסגר לדפוס בימי רביעי.</p></details>
       <details><summary>מי עומד מאחורי העיתון?</summary><p>קולנו מופיע בפיקוח רבני העיר שליט"א. התכנים מובאים בפיקוח ועדה רוחנית.</p></details>

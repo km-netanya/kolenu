@@ -226,6 +226,11 @@ details p{margin:0 0 12px;color:var(--soft)}
 .packs div.hl{background:var(--yel);border-color:var(--yel);color:#111}
 .packs b{font-family:"Secular One";font-weight:400;font-size:22px;display:block}
 .packs span{font-size:15px}
+.packs div{display:flex;flex-direction:column;gap:2px}
+.packs em{font-style:normal;font-weight:800;font-size:14px;color:var(--red2)}
+.packs div.hl em{color:#111}
+.packs a{font-weight:800;margin-top:6px;min-height:44px;display:inline-flex;align-items:center;color:var(--red2)}
+.packs div.hl a{color:#111}
 .packs div.lux{background:#151515;border-color:#151515;color:#fff;display:flex;flex-direction:column;gap:2px}
 .packs .lux em{font-style:normal;color:var(--yel);font-weight:800;font-size:14px}
 .packs .lux a{color:var(--yel);font-weight:800;margin-top:6px;min-height:44px;display:inline-flex;align-items:center}
@@ -376,17 +381,18 @@ footer small{display:block;margin-top:14px;color:#8d8781}
       <div>
         <div class="scroll">
         <table class="price stack">
-          <thead><tr><th>גודל</th><th>מידות במ״מ</th><th>פרסום בודד</th><th>"זינוק"<br><small>6 פרסומים (<span dir="ltr">5+1</span>)</small></th><th class="hl">"רבעון הזהב"<br><small>13 פרסומים (<span dir="ltr">10+3</span>)</small></th></tr></thead>
+          <thead><tr><th>גודל</th><th>מידות במ״מ</th><th>מחיר לפרסום</th></tr></thead>
           <tbody id="prices"></tbody>
         </table>
         </div>
+        <h3 style="font-size:26px;margin:30px 0 4px">חבילות פרסום</h3>
+        <p class="note" style="margin:0 0 4px">מפרסמים לאורך זמן? בחבילה המחיר לכל פרסום יורד. צרו קשר ונתאים לכם את החבילה המשתלמת.</p>
         <div class="packs">
-          <div><b>"זינוק"</b><span>שישה שבועות להמריא: <span dir="ltr">5+1</span>, והשישי עלינו. מתאים לעסק חדש, למבצע או לעונה.</span></div>
-          <div class="hl"><b>"רבעון הזהב"</b><span>רבעון שלם בכל בית: <span dir="ltr">10+3</span>, שלושה פרסומים מתנה, ומחיר משתלם במיוחד.</span></div>
-          <div class="lux"><b>"פלטינה"</b><em>חצי שנה</em><span>חצי שנה שהעסק שלכם הוא חלק מהבית.</span><a href="https://wa.me/972545431510?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%22%D7%A4%D7%9C%D7%98%D7%99%D7%A0%D7%94%22%20%D7%9C%D7%97%D7%A6%D7%99%20%D7%A9%D7%A0%D7%94.">מחיר מיוחד, פנו אלינו ←</a></div>
-          <div class="lux"><b>"יהלום"</b><em>שנה שלמה</em><span>שותפים לשנה שלמה, בתנאים הכי טובים שיש.</span><a href="https://wa.me/972545431510?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%22%D7%99%D7%94%D7%9C%D7%95%D7%9D%22%20%D7%9C%D7%A9%D7%A0%D7%94%20%D7%A9%D7%9C%D7%9E%D7%94.">מחיר מיוחד, פנו אלינו ←</a></div>
+          <div class=""><b>"זינוק"</b><em><span dir="ltr">5+1</span></em><span>שישה שבועות להמריא, והפרסום השישי עלינו. מתאים לעסק חדש, למבצע או לעונה.</span><a href="https://wa.me/972545431510?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%22%D7%96%D7%99%D7%A0%D7%95%D7%A7%22%20%285%2B1%29.">לפרטים ולמחיר, צרו קשר ←</a></div>
+          <div class="hl"><b>"רבעון הזהב"</b><em><span dir="ltr">10+3</span></em><span>רבעון שלם בכל בית, ושלושה פרסומים מתנה.</span><a href="https://wa.me/972545431510?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%22%D7%A8%D7%91%D7%A2%D7%95%D7%9F%20%D7%94%D7%96%D7%94%D7%91%22%20%2810%2B3%29.">לפרטים ולמחיר, צרו קשר ←</a></div>
+          <div class="lux"><b>"פלטינה"</b><em>חצי שנה</em><span>חצי שנה שהעסק שלכם הוא חלק מהבית.</span><a href="https://wa.me/972545431510?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%22%D7%A4%D7%9C%D7%98%D7%99%D7%A0%D7%94%22%20%D7%9C%D7%97%D7%A6%D7%99%20%D7%A9%D7%A0%D7%94.">לפרטים ולמחיר, צרו קשר ←</a></div>
+          <div class="lux"><b>"יהלום"</b><em>שנה שלמה</em><span>שותפים לשנה שלמה, בתנאים הכי טובים שיש.</span><a href="https://wa.me/972545431510?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%22%D7%99%D7%94%D7%9C%D7%95%D7%9D%22%20%D7%9C%D7%A9%D7%A0%D7%94%20%D7%A9%D7%9C%D7%9E%D7%94.">לפרטים ולמחיר, צרו קשר ←</a></div>
         </div>
-        <p class="note" style="margin-top:8px">מחירי החבילות הם לפרסום בודד בתוך החבילה.</p>
         <a class="btn fill" href="#order" style="margin-top:14px">להזמנת פרסום, לחצו כאן</a>
         <a class="camplink" href="#campaign">רוצים חבילה משולבת שמותאמת בדיוק לעסק שלכם? לקמפיין מותאם ←</a>
         <h3 style="font-size:26px;margin:28px 0 12px">פרסום אסטרטגי</h3>
@@ -598,8 +604,8 @@ const ST=[
  ['קוביה בשער','30×30','100 ₪ לפרסום (מינימום 6)'],
  ['שמינית בשער','70×50','200 ₪ לפרסום (מינימום 6)'],
  ['קוביה כפולה','30×60','200 ₪ לפרסום (מינימום 6)']];
-const H=['גודל','מידות במ״מ','פרסום בודד','זינוק (5+1)','רבעון הזהב (10+3)'];
-$('#prices').innerHTML=PR.map(r=>`<tr><td>${r[0]}</td><td data-l="${H[1]}">${dim(r[1])}</td><td class="n" data-l="${H[2]}">${r[2]} ₪</td><td class="n" data-l="${H[3]}">${r[3]} ₪</td><td class="n hl" data-l="${H[4]}">${r[4]} ₪</td></tr>`).join('');
+const H=['גודל','מידות במ״מ','מחיר לפרסום'];
+$('#prices').innerHTML=PR.map(r=>`<tr><td>${r[0]}</td><td data-l="${H[1]}">${dim(r[1])}</td><td class="n" data-l="${H[2]}">${r[2]} ₪</td></tr>`).join('');
 $('#strat').innerHTML=ST.map(r=>`<tr><td>${r[0]}</td><td data-l="מידות במ״מ">${dim(r[1])}</td><td class="n" data-l="מחיר">${r[2]}</td></tr>`).join('');
 
 const src=(n,i)=>`p/${n}/p-${String(i).padStart(2,'0')}.jpg`;
@@ -758,7 +764,7 @@ const vat=a=>{const v=Math.round(a*VAT*100)/100;return{v,tot:Math.round((a+v)*10
 const WA='972545431510',MAIL='yk@yedionk.co.il';
 function calc(){
   const pk=o('o_pack').value,zi=o('o_size').value,z=SZ[+zi];
-  if(['p','d','c'].includes(pk))return{txt:'מחיר מיוחד',sub:'נחזור אליכם עם הצעה מותאמת'};
+  if(pk!=='1')return{txt:'מחיר חבילה',sub:'נחזור אליכם עם הצעה משתלמת לחבילה'};
   if(zi==='x')return{txt:'נתאים לכם',sub:'נחזור אליכם עם המלצה והצעת מחיר'};
   const c=+pk;
   if(z.t){const per=z.t[c==1?0:c==6?1:2];return{amt:per*c,txt:nf(per*c)+' ₪',sub:`${c} ${c==1?'פרסום':'פרסומים'} × ${nf(per)} ₪ לפרסום`}}

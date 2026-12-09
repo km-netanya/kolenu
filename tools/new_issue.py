@@ -20,6 +20,7 @@ old = re.search(r"const ISS=\[\n \{n:(\d+),",s).group(1)
 assert old!=n, 'הגיליון כבר קיים'
 hj = h.replace("'","\\'")
 s = s.replace("const ISS=[\n", f"const ISS=[\n {{n:{n},p:{pages},d:'{d}',h:'{hj}'}},\n",1)
+s = s.replace(f'data-open="{old}"', f'data-open="{n}"')
 prev = re.findall(r"\{n:(\d+),p:", s)[:3]  # newest three
 c1,c2,c3 = prev[0],prev[1],prev[2]
 s = re.sub(r'<button class="c3".*?</button>\n\s*<button class="c2".*?</button>\n\s*<button class="c1".*?</button>',
@@ -27,7 +28,6 @@ s = re.sub(r'<button class="c3".*?</button>\n\s*<button class="c2".*?</button>\n
   f'<button class="c2" data-open="{c2}" aria-label="גיליון {c2}"><img src="p/{c2}/p-01.jpg" alt="שער גיליון {c2}"></button>\n      '
   f'<button class="c1" data-open="{c1}" aria-label="גיליון {c1}"><img src="p/{c1}/p-01.jpg" alt="שער גיליון {c1}"></button>', s, flags=re.S)
 s = re.sub(r'<span class="tag">גיליון \d+ · [^<]*</span>', f'<span class="tag">גיליון {n} · {h}</span>', s)
-s = s.replace(f'data-open="{old}"', f'data-open="{n}"')
 s = s.replace(f'<li><strong>{old}</strong><span>גיליונות עד היום</span></li>', f'<li><strong>{n}</strong><span>גיליונות עד היום</span></li>')
 s = s.replace(f'<strong>{old} גיליונות</strong>', f'<strong>{n} גיליונות</strong>')
 s = s.replace(f'מתוך גיליון {old}.', f'מתוך גיליון {n}.')

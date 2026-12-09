@@ -246,6 +246,15 @@ footer{background:#111;color:#cfc9c3;padding:36px max(5vw,16px)}
 .fgrid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 footer .logo img{height:46px}
 footer small{display:block;margin-top:14px;color:#8d8781}
+.luach{background:var(--card)}
+.luach .lw{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(18px,3vw,36px);align-items:center}
+.luach .lpic{display:block;padding:0;border:0;background:#fff;border-radius:10px;cursor:pointer;box-shadow:0 14px 30px -14px #0008;overflow:hidden;position:relative}
+.luach .lpic img{display:block;width:100%;height:auto}
+.luach .lpic span{position:absolute;inset-inline-start:10px;bottom:10px;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px}
+.luach ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.luach li{border-inline-start:4px solid var(--red);padding-inline-start:10px;line-height:1.35}
+.luach .btn{margin-top:18px}
+@media(max-width:820px){.luach .lw{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stand button,.art{transition:none}}
 </style>
 </head>
@@ -257,6 +266,7 @@ footer small{display:block;margin-top:14px;color:#8d8781}
       <a href="#read">גיליונות</a>
       <a href="#articles">כתבות</a>
       <a href="#ads">פרסום</a>
+      <a href="#luach">לוח</a>
       <a href="#why">הפצה</a>
       <a href="#faq">שאלות</a>
       <a href="#contact">צור קשר</a>
@@ -365,6 +375,22 @@ footer small{display:block;margin-top:14px;color:#8d8781}
       <div><h2>בין לקוחותינו</h2><p class="lead">מודעות מהגיליון האחרון. לחיצה על מודעה מגדילה אותה.</p></div>
     </div>
     <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<section class="band luach" id="luach">
+  <div class="wrap lw">
+    <button class="lpic" id="lpic" aria-label="הגדלת הלוח"><img loading="lazy" src="luach/luach.jpg" alt="לוח ידיעון, הלוח המוביל בנתניה והסביבה: מודעות נדל&quot;ן, דרושים, מכירות ושונות"></button>
+    <div>
+      <h2>לוח ידיעון</h2>
+      <p class="lead">הלוח המוביל בנתניה והסביבה. מודעות קצרות של נדל&quot;ן, דרושים, מכירות, שירותים ואבדות, בדיוק במקום שבו הקהילה מחפשת. לחיצה על הלוח מגדילה אותו.</p>
+      <ul>
+        <li>מכרתם? פרסמתם? מודעה קצרה בלוח, במחיר נוח</li>
+        <li>אפשר לשלוח את נוסח המודעה בוואטסאפ, ואנחנו מסדרים אותה בלוח</li>
+        <li>לפרטים ולמחיר, צרו קשר</li>
+      </ul>
+      <a class="btn fill" id="lwa" href="#">להזמנת מודעה בלוח</a>
+    </div>
   </div>
 </section>
 
@@ -720,13 +746,17 @@ document.addEventListener('click',e=>{
 });
 
 let lbN=0,lbP=0;
-function openLB(n,p){lbN=n;lbP=p;$('#lbi').src=src(n,p);$('#lbi').alt=`גיליון ${n}, עמוד ${p}`;$('#lbt').textContent=`גיליון ${n} · עמוד ${p}`;
+function openLB(n,p){$('#lbgo').parentNode.style.display='';lbN=n;lbP=p;$('#lbi').src=src(n,p);$('#lbi').alt=`גיליון ${n}, עמוד ${p}`;$('#lbt').textContent=`גיליון ${n} · עמוד ${p}`;
   const lb=$('#lb');lb.classList.remove('z');$('#lbz').textContent='הגדלה';lb.hidden=false;$('#lbsc').scrollTop=0;document.body.style.overflow='hidden';$('#lbx').focus()}
 function closeLB(){$('#lb').hidden=true;document.body.style.overflow=''}
 function zoomLB(){const lb=$('#lb');lb.classList.toggle('z');$('#lbz').textContent=lb.classList.contains('z')?'הקטנה':'הגדלה'}
 $('#lbx').onclick=closeLB;$('#lbz').onclick=zoomLB;$('#lbi').onclick=zoomLB;
 $('#lbgo').onclick=()=>{closeLB();load(lbN,lbP);const t=$('#read');try{window.scrollTo({top:t.getBoundingClientRect().top+scrollY-64,behavior:'smooth'})}catch(e){t.scrollIntoView()}};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#lb').hidden)closeLB()});
+
+function openLuach(){const lb=$('#lb');$('#lbi').src='luach/luach.jpg';$('#lbi').alt='לוח ידיעון';$('#lbt').textContent='לוח ידיעון';lb.classList.remove('z');$('#lbz').textContent='הגדלה';$('#lbgo').parentNode.style.display='none';lb.hidden=false;$('#lbsc').scrollTop=0;document.body.style.overflow='hidden';$('#lbx').focus()}
+$('#lpic').onclick=openLuach;
+$('#lwa').href='https://wa.me/972545431510?text='+encodeURIComponent('שלום, אני רוצה להזמין מודעה בלוח ידיעון.\nנוסח המודעה: ');
 const ADS=[2,4,5,7,8,9,11,12,15,17,21,23,24];
 $('#rail').innerHTML=ADS.map(p=>`<button data-pg="${p}" aria-label="מודעה בעמוד ${p}"><img loading="lazy" src="${src(L,p)}" alt=""></button>`).join('');
 $('#rail').onclick=e=>{const b=e.target.closest('button');if(b)openLB(L,+b.dataset.pg)};

@@ -26,7 +26,7 @@ img{display:block;max-width:100%}
 .lead{color:var(--soft);font-size:17px;max-width:60ch;margin:10px 0 0}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid currentColor;font-weight:700;text-decoration:none;cursor:pointer;background:none;font:inherit;font-weight:700;color:inherit}
 .btn.fill{background:var(--red);border-color:var(--red);color:#fff}
-.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--yel)}
 
 /* masthead */
 header{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;box-shadow:0 2px 0 #0003}
@@ -51,7 +51,7 @@ nav a:hover{background:#0002}
 .facts strong{display:block;font-family:"Secular One";font-size:26px;font-weight:400}
 .facts span{color:var(--soft);font-size:14px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.btn.wa-join{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.btn.wa-join{background:#14783f;border-color:#14783f;color:#fff}
 .stand{position:relative;height:clamp(340px,42vw,520px)}
 .stand button{position:absolute;bottom:4%;width:56%;aspect-ratio:688/1000;padding:0;border:0;background:#fff;cursor:pointer;border-radius:3px;box-shadow:0 22px 40px -14px #0008,0 2px 6px #0003;transition:transform .35s ease}
 .stand img{width:100%;height:100%;object-fit:cover;border-radius:3px}
@@ -255,6 +255,10 @@ footer small{display:block;margin-top:14px;color:#8d8781}
 .luach li{border-inline-start:4px solid var(--red);padding-inline-start:10px;line-height:1.35}
 .luach .btn{margin-top:18px}
 @media(max-width:820px){.luach .lw{grid-template-columns:1fr}}
+.skip{position:absolute;inset-inline-start:8px;top:-80px;z-index:200;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:800;text-decoration:none}
+.skip:focus{top:8px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main:focus{outline:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stand button,.art{transition:none}}
 /* taller header */
 header .bar{box-sizing:border-box;min-height:120px}
@@ -290,11 +294,14 @@ header nav a:hover{background:rgba(255,255,255,.3)}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">דלג לתוכן הראשי</a>
 <div class="toptop">
+<div role="region" aria-label="באנר עליון">
 <div class="bsd" dir="rtl">בס"ד</div>
 <a class="topbanner" href="tel:0504147007"><img src="banner.jpg" alt="ידיעון קהילתי קולנו. פרסום עם עוצמה, 050-4147007"></a>
 <div class="sold" dir="rtl"><span>פרסמת??</span> <span>מכרת!!</span></div>
 <div class="slogan" dir="rtl"><span>המקומון הוותיק</span><span>והמוכר לציבור</span><span>החרדי והדתי</span><span>בנתניה!</span></div>
+</div>
 </div>
 <header>
   <div class="bar">
@@ -312,7 +319,7 @@ header nav a:hover{background:rgba(255,255,255,.3)}
   </div>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 <section class="band hero">
   <div class="wrap hgrid">
     <div>
@@ -351,8 +358,9 @@ header nav a:hover{background:rgba(255,255,255,.3)}
     </div>
     <div class="issues" id="issues" role="group" aria-label="בחירת גיליון"></div>
     <div class="viewer">
-      <div class="book" id="book" tabindex="0" aria-label="עמודי הגיליון. גררו את פינת הדף או השתמשו בחצים"></div>
-      <div class="pages" id="pages" aria-label="עמודי הגיליון"></div>
+      <div class="book" id="book" role="group" tabindex="0" aria-label="עמודי הגיליון. גררו את פינת הדף או השתמשו בחצים"></div>
+      <p class="vh">עמודי הגיליון מוצגים כתמונות של הדפוס. לקבלת התוכן בפורמט נגיש אפשר לפנות אלינו, ראו הצהרת נגישות.</p>
+      <div class="pages" id="pages" role="group" aria-label="עמודי הגיליון"></div>
       <div class="ctrl">
         <button id="prev" aria-label="לעמוד הקודם">→ הקודם</button>
         <output id="count" aria-live="polite"></output>
@@ -428,7 +436,7 @@ header nav a:hover{background:rgba(255,255,255,.3)}
         <li>שולחים את הנוסח בוואטסאפ, ואנחנו מסדרים אותה בלוח</li>
       </ul>
       <a class="btn fill" id="lwa" href="#">להזמנת מודעה בלוח</a>
-      <a class="btn" id="lpay" href="https://live.payme.io/sale/template/SALE1785-188053TD-YSNQP9DM-QN3VSMKZ" target="_blank" rel="noopener" style="margin-inline-start:8px">לתשלום 100 ₪ – מבצע היכרות</a>
+      <a class="btn" id="lpay" href="https://live.payme.io/sale/template/SALE1785-188053TD-YSNQP9DM-QN3VSMKZ" target="_blank" rel="noopener" style="margin-inline-start:8px">לתשלום 100 ₪ – מבצע היכרות<span class="vh"> (נפתח בחלון חדש)</span></a>
     </div>
   </div>
 </section>
@@ -623,7 +631,7 @@ header nav a:hover{background:rgba(255,255,255,.3)}
   <div class="wrap fgrid">
     <span class="logo"><img src="logo.png" alt="ידיעון קהילתי קולנו"></span>
     <nav aria-label="ניווט תחתון" style="margin:0">
-      <a href="#articles">כתבות</a><a href="#read">גיליונות</a><a href="#ads">פרסום</a><a href="#contact">צור קשר</a>
+      <a href="#articles">כתבות</a><a href="#read">גיליונות</a><a href="#ads">פרסום</a><a href="#contact">צור קשר</a><a href="accessibility.html">הצהרת נגישות</a>
     </nav>
   </div>
   <div class="wrap"><small>© ידיעון קהילתי קולנו · מגזין וכתב עת לציבור החרדי בנתניה והסביבה · ת.ד. 16 נתניה</small></div>
@@ -632,6 +640,7 @@ header nav a:hover{background:rgba(255,255,255,.3)}
 <script src="pageflip.js"></script>
 <script>
 {
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ISS=[
  {n:1082,p:32,d:'11.12.26',h:'א\' בטבת'},
  {n:1081,p:64,d:'04.12.26',h:'כ"ד בכסלו'},
@@ -726,11 +735,11 @@ function load(n,go){
   if(MOB){
     let h='';for(let p=1;p<=N;p++)h+=`<div class="pgm"><img src="${src(cur.n,p)}" loading="${p<4?'eager':'lazy'}" alt="עמוד ${p}"></div>`;
     el.innerHTML=h;
-    pf=new St.PageFlip(el,{width:440,height:640,size:'stretch',minWidth:200,maxWidth:620,minHeight:290,maxHeight:900,showCover:false,usePortrait:true,maxShadowOpacity:.7,flippingTime:900,useMouseEvents:false,startPage:toIdx(go||1)});
+    pf=new St.PageFlip(el,{width:440,height:640,size:'stretch',minWidth:200,maxWidth:620,minHeight:290,maxHeight:900,showCover:false,usePortrait:true,maxShadowOpacity:.7,flippingTime:RM?1:900,useMouseEvents:false,startPage:toIdx(go||1)});
     pf.loadFromHTML(el.querySelectorAll('.pgm'));
   }else{
     const urls=[];for(let p=N;p>=1;p--)urls.push(src(cur.n,p));
-    pf=new St.PageFlip(el,{width:440,height:640,size:'stretch',minWidth:180,maxWidth:620,minHeight:262,maxHeight:900,showCover:true,maxShadowOpacity:.7,mobileScrollSupport:true,usePortrait:true,flippingTime:950,swipeDistance:20,startPage:toIdx(go||1)});
+    pf=new St.PageFlip(el,{width:440,height:640,size:'stretch',minWidth:180,maxWidth:620,minHeight:262,maxHeight:900,showCover:true,maxShadowOpacity:.7,mobileScrollSupport:true,usePortrait:true,flippingTime:RM?1:950,swipeDistance:20,startPage:toIdx(go||1)});
     pf.loadFromImages(urls);
   }
   const soft=()=>{for(const k of [0,N-1]){try{pf.getPage(k).setDensity('soft')}catch(e){}}};
@@ -785,20 +794,28 @@ document.addEventListener('click',e=>{
   if(a){openLB(L,+a.dataset.pg)}
 });
 
-let lbN=0,lbP=0;
-function openLB(n,p){$('#lbgo').parentNode.style.display='';lbN=n;lbP=p;$('#lbi').src=src(n,p);$('#lbi').alt=`גיליון ${n}, עמוד ${p}`;$('#lbt').textContent=`גיליון ${n} · עמוד ${p}`;
+let lbN=0,lbP=0,lbOp=null;
+function openLB(n,p){lbOp=document.activeElement;$('#lbgo').parentNode.style.display='';lbN=n;lbP=p;$('#lbi').src=src(n,p);$('#lbi').alt=`גיליון ${n}, עמוד ${p}`;$('#lbt').textContent=`גיליון ${n} · עמוד ${p}`;
   const lb=$('#lb');lb.classList.remove('z');$('#lbz').textContent='הגדלה';lb.hidden=false;$('#lbsc').scrollTop=0;document.body.style.overflow='hidden';$('#lbx').focus()}
-function closeLB(){$('#lb').hidden=true;document.body.style.overflow=''}
+function closeLB(){$('#lb').hidden=true;document.body.style.overflow='';if(lbOp&&lbOp.focus){try{lbOp.focus()}catch(e){}}}
 function zoomLB(){const lb=$('#lb');lb.classList.toggle('z');$('#lbz').textContent=lb.classList.contains('z')?'הקטנה':'הגדלה'}
 $('#lbx').onclick=closeLB;$('#lbz').onclick=zoomLB;$('#lbi').onclick=zoomLB;
 $('#lbgo').onclick=()=>{closeLB();load(lbN,lbP);const t=$('#read');try{window.scrollTo({top:t.getBoundingClientRect().top+scrollY-64,behavior:'smooth'})}catch(e){t.scrollIntoView()}};
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Tab'||$('#lb').hidden)return;
+  const f=[...$('#lb').querySelectorAll('button')].filter(b=>b.offsetParent!==null);
+  if(!f.length)return;
+  const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#lb').hidden)closeLB()});
 
-function openLuach(){const lb=$('#lb');$('#lbi').src='luach/luach.jpg';$('#lbi').alt='לוח ידיעון';$('#lbt').textContent='לוח ידיעון';lb.classList.remove('z');$('#lbz').textContent='הגדלה';$('#lbgo').parentNode.style.display='none';lb.hidden=false;$('#lbsc').scrollTop=0;document.body.style.overflow='hidden';$('#lbx').focus()}
+function openLuach(){lbOp=document.activeElement;const lb=$('#lb');$('#lbi').src='luach/luach.jpg';$('#lbi').alt='לוח ידיעון';$('#lbt').textContent='לוח ידיעון';lb.classList.remove('z');$('#lbz').textContent='הגדלה';$('#lbgo').parentNode.style.display='none';lb.hidden=false;$('#lbsc').scrollTop=0;document.body.style.overflow='hidden';$('#lbx').focus()}
 $('#lpic').onclick=openLuach;
 $('#lwa').href='https://wa.me/972545431510?text='+encodeURIComponent('שלום, אני רוצה להזמין מודעה בלוח ידיעון.\nנוסח המודעה: ');
 const ADS=[2,3,5,6,7,8,9,11,15,19,30,31,32];
-$('#rail').innerHTML=ADS.map(p=>`<button data-pg="${p}" aria-label="מודעה בעמוד ${p}"><img loading="lazy" src="${src(L,p)}" alt=""></button>`).join('');
+$('#rail').innerHTML=ADS.map(p=>`<button data-pg="${p}" aria-label="הגדלת מודעה בעמוד ${p}"><img loading="lazy" src="${src(L,p)}" alt=""></button>`).join('');
 $('#rail').onclick=e=>{const b=e.target.closest('button');if(b)openLB(L,+b.dataset.pg)};
 const f=['#fn','#fp','#ft','#fm'].map(s=>$(s));
 function msg(){

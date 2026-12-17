@@ -291,7 +291,23 @@ header nav a:hover{background:rgba(255,255,255,.3)}
 .sold span{display:block;white-space:nowrap}
 .sold span:last-child{color:var(--yel)}
 @media(max-width:1199px){.sold{position:static;transform:none;width:auto;padding:6px 12px 0;font-size:30px}.sold span{display:inline-block;margin:0 6px}}
+.sold{font-family:Rubik,Heebo,sans-serif}
+/* sold animation */
+.sold span{animation:soldIn .8s ease both;animation-delay:.4s}
+.sold span:last-child{animation-delay:1.5s}
+@keyframes soldIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sold span{animation:none}}
+/* keep slogans beside the banner on medium screens */
+@media(min-width:700px) and (max-width:1199px){
+.toptop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,60%) minmax(0,1fr);direction:rtl;align-items:center}
+.toptop>.bsd{grid-column:1/-1}
+.toptop>.sold{grid-column:1;grid-row:2;padding:0 4px;font-size:clamp(24px,3.6vw,40px)}
+.toptop>.sold span{display:block;margin:0}
+.toptop>.topbanner{grid-column:2;grid-row:2;padding-left:0;padding-right:0}
+.toptop>.slogan{grid-column:3;grid-row:2;padding:0 4px;font-size:clamp(14px,1.9vw,22px)}
+}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&display=swap">
 </head>
 <body>
 <a class="skip" href="#top">דלג לתוכן הראשי</a>

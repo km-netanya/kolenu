@@ -299,12 +299,12 @@ header nav a:hover{background:rgba(255,255,255,.3)}
 @media(prefers-reduced-motion:reduce){.sold span{animation:none}}
 /* keep slogans beside the banner on medium screens */
 @media(min-width:700px) and (max-width:1199px){
-.toptop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,60%) minmax(0,1fr);direction:rtl;align-items:center}
-.toptop>.bsd{grid-column:1/-1}
-.toptop>.sold{grid-column:1;grid-row:2;padding:0 4px;font-size:clamp(24px,3.6vw,40px)}
-.toptop>.sold span{display:block;margin:0}
-.toptop>.topbanner{grid-column:2;grid-row:2;padding-left:0;padding-right:0}
-.toptop>.slogan{grid-column:3;grid-row:2;padding:0 4px;font-size:clamp(14px,1.9vw,22px)}
+.toptop>[role="region"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,60%) minmax(0,1fr);direction:rtl;align-items:center}
+.toptop>[role="region"]>.bsd{grid-column:1/-1}
+.toptop>[role="region"]>.sold{grid-column:1;grid-row:2;padding:0 4px;font-size:clamp(24px,3.6vw,40px)}
+.toptop>[role="region"]>.sold span{display:block;margin:0}
+.toptop>[role="region"]>.topbanner{grid-column:2;grid-row:2;padding-left:0;padding-right:0}
+.toptop>[role="region"]>.slogan{grid-column:3;grid-row:2;padding:0 4px;font-size:clamp(14px,1.9vw,22px)}
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&display=swap">
@@ -325,6 +325,7 @@ header nav a:hover{background:rgba(255,255,255,.3)}
     <nav aria-label="ניווט ראשי">
       <a href="#read">גיליונות</a>
       <a href="#articles">כתבות</a>
+      <a href="#week">השבוע</a>
       <a href="#ads">פרסום</a>
       <a href="#luach">לוח</a>
       <a href="#why">הפצה</a>
@@ -403,6 +404,19 @@ header nav a:hover{background:rgba(255,255,255,.3)}
       <a class="btn" href="#read" data-open="1082">לכל הגיליון</a>
     </div>
     <div class="grid rowx" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="week" style="background:var(--card)">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>מכירות ואירועים השבוע</h2>
+        <p class="lead">מכירות חד-פעמיות ואירועים בנתניה, מתוך גיליון <span id="wkn"></span>. ולחיצה על מודעה מגדילה אותה.</p>
+      </div>
+      <a class="btn" id="wkadd" href="#">להוספת מכירה או אירוע</a>
+    </div>
+    <div class="grid rowx" id="wkgrid"></div>
   </div>
 </section>
 
@@ -703,6 +717,19 @@ let cur=null,idx=0;
 $('#grid').innerHTML=ART.map(a=>`<button class="art${a.big?' big':''}" data-pg="${a.pg}">
  <div class="th"><img loading="lazy" src="${src(L,a.pg)}" alt=""></div>
  <div class="tx"><em>${a.k}</em><h3>${a.t}</h3><small>גיליון ${L} · עמוד ${a.pg}</small></div></button>`).join('');
+const WK=[
+ {pg:6,k:'אירוע',t:'שבת שירה וחזנות',d:'ש"ק פרשת ויגש · 19.12'},
+ {pg:32,k:'אירוע',t:'מאמי במיאמי: מופע',d:'מוצ"ש 26.12 · היכל התרבות'},
+ {pg:31,k:'מכירה',t:'מכירת עודפים ענקית',d:'יום אחד בלבד'},
+ {pg:30,k:'מכירה',t:'יום המכירות: קולקציית חורף',d:'יום אחד בלבד · 16.12'},
+ {pg:9,k:'מכירה',t:'מכירת חיסול סוף שנה: פאות',d:'יום שני · 14.12'}
+];
+$('#wkn').textContent=L;
+$('#wkgrid').innerHTML=WK.map(a=>`<button class="art" data-pg="${a.pg}">
+ <div class="th"><img loading="lazy" src="${src(L,a.pg)}" alt=""></div>
+ <div class="tx"><em>${a.k}</em><h3>${a.t}</h3><small>${a.d}</small></div></button>`).join('');
+$('#wkadd').href='https://wa.me/972545431510?text='+encodeURIComponent('שלום, אני רוצה לפרסם מכירה או אירוע ב"השבוע בנתניה".\nמה: \nמתי ואיפה: ');
+
 
 $('#issues').innerHTML=ISS.map(i=>`<button class="iss" data-n="${i.n}" aria-pressed="false">
  <img loading="lazy" src="${src(i.n,1)}" alt=""><b>גיליון ${i.n}</b><span>${i.h} · ${i.d}</span></button>`).join('');
@@ -830,7 +857,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#lb').hidden)clo
 function openLuach(){lbOp=document.activeElement;const lb=$('#lb');$('#lbi').src='luach/luach.jpg';$('#lbi').alt='לוח ידיעון';$('#lbt').textContent='לוח ידיעון';lb.classList.remove('z');$('#lbz').textContent='הגדלה';$('#lbgo').parentNode.style.display='none';lb.hidden=false;$('#lbsc').scrollTop=0;document.body.style.overflow='hidden';$('#lbx').focus()}
 $('#lpic').onclick=openLuach;
 $('#lwa').href='https://wa.me/972545431510?text='+encodeURIComponent('שלום, אני רוצה להזמין מודעה בלוח ידיעון.\nנוסח המודעה: ');
-const ADS=[2,3,5,6,7,8,9,11,15,19,30,31,32];
+const ADS=[2,3,5,7,8,11,12,13,15,17,19,21,25];
 $('#rail').innerHTML=ADS.map(p=>`<button data-pg="${p}" aria-label="הגדלת מודעה בעמוד ${p}"><img loading="lazy" src="${src(L,p)}" alt=""></button>`).join('');
 $('#rail').onclick=e=>{const b=e.target.closest('button');if(b)openLB(L,+b.dataset.pg)};
 const f=['#fn','#fp','#ft','#fm'].map(s=>$(s));

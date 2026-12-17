@@ -875,7 +875,8 @@ function openLuach(){lbOp=document.activeElement;const lb=$('#lb');$('#lbi').src
 $('#lpic').onclick=openLuach;
 $('#lwa').href='https://wa.me/972545431510?text='+encodeURIComponent('שלום, אני רוצה להזמין מודעה בלוח ידיעון.\nנוסח המודעה: ');
 const LG=[{n:'הדפוס המגנטון',f:'hamagneton.png'},{n:'גלאספיק',f:'glasspic.png'},{n:'הרבנות הראשית, המועצה הדתית נתניה',f:'rabanut.png'},{n:'עיריית נתניה',f:'netanya.png'},{n:'מרכז קהילתי מזרח נתניה',f:'mizrach.png'},{n:'טוב לב, קופת הצדקה המרכזית',f:'tovlev.png'},{n:'הרשות החרדית',f:'haredit.png'},{n:'Be Shik, הדפסות מתוקות',f:'beshik.png'},{n:'נטו חיסכון',f:'netochisachon.png'},{n:'מכבי שירותי בריאות',f:'maccabi.png'},{n:'קידישיק',f:'kidishik.png'},{n:'פייגיס וויגס',f:'faigys.png'},{n:'פרימרוז',f:'primrose.png'},{n:'מקסיגו',f:'maxigo.png'},{n:'הונבק פיננסים',f:'honback.png'}];
-if(LG.length){$('#lgg').innerHTML=LG.map(x=>x.u?`<a href="${x.u}" target="_blank" rel="noopener" aria-label="${x.n} (נפתח בחלון חדש)"><img loading="lazy" src="logos/${x.f}" alt="${x.n}"></a>`:`<div><img loading="lazy" src="logos/${x.f}" alt="${x.n}"></div>`).join('');$('#lg').hidden=false}
+const SHOWLG=false;
+if(SHOWLG&&LG.length){$('#lgg').innerHTML=LG.map(x=>x.u?`<a href="${x.u}" target="_blank" rel="noopener" aria-label="${x.n} (נפתח בחלון חדש)"><img loading="lazy" src="logos/${x.f}" alt="${x.n}"></a>`:`<div><img loading="lazy" src="logos/${x.f}" alt="${x.n}"></div>`).join('');$('#lg').hidden=false}
 const ADS=[2,3,5,6,7,8,13,15,16,17,19,20,21];
 $('#rail').innerHTML=ADS.map(p=>`<button data-pg="${p}" aria-label="הגדלת מודעה בעמוד ${p}"><img loading="lazy" src="${src(L,p)}" alt=""></button>`).join('');
 $('#rail').onclick=e=>{const b=e.target.closest('button');if(b)openLB(L,+b.dataset.pg)};

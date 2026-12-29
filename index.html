@@ -117,6 +117,7 @@ html,body{overflow-x:hidden}
 .sz{text-align:center;font-weight:700;font-size:14px}
 .sz i{display:block;margin:0 auto 8px;width:100%;aspect-ratio:688/1000;border:2px solid var(--ink);border-radius:3px;position:relative;background:var(--card)}
 .sz i::before{content:"";position:absolute;background:var(--red);inset:var(--in)}
+.quote{min-height:58px;font-size:20px;padding:0 38px;margin-top:16px}
 .spec{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
 .spec li{display:flex;gap:10px;align-items:baseline}
 .spec li::before{content:"";flex:none;width:10px;height:10px;background:var(--red);border-radius:2px;transform:translateY(-1px)}
@@ -489,8 +490,9 @@ header nav a:hover{background:rgba(255,255,255,.3)}
   <div class="wrap">
     <div class="head">
       <div>
-        <h2>מחירון פרסום</h2>
-        <p class="lead">העסק שלכם מגיע לבתים הדתיים והחרדיים בנתניה ובכפר יונה, כל שבוע מחדש, בצבע מלא. ככל שמפרסמים יותר, המחיר לפרסום יורד.</p>
+        <h2>פרסום בקולנו</h2>
+        <p class="lead">העסק שלכם מגיע לבתים הדתיים והחרדיים בנתניה ובכפר יונה, כל שבוע מחדש, בצבע מלא. רוצים לדעת כמה זה עולה? בקשו הצעת מחיר ונחזור אליכם.</p>
+        <a class="btn fill quote" href="https://wa.me/972545431510?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%A4%D7%A8%D7%A1%D7%95%D7%9D%20%D7%91%D7%A7%D7%95%D7%9C%D7%A0%D7%95">לקבלת הצעת מחיר</a>
       </div>
       <span class="kick">סגירה לדפוס בימי רביעי</span>
     </div>
@@ -498,7 +500,7 @@ header nav a:hover{background:rgba(255,255,255,.3)}
       <div>
         <div class="scroll">
         <table class="price stack">
-          <thead><tr><th>גודל</th><th>מידות במ״מ</th><th>פרסום חד-פעמי</th></tr></thead>
+          <thead><tr><th>גודל</th><th>מידות במ״מ</th></tr></thead>
           <tbody id="prices"></tbody>
         </table>
         </div>
@@ -510,24 +512,22 @@ header nav a:hover{background:rgba(255,255,255,.3)}
           <div class="lux"><b>"פלטינה"</b><em>חצי שנה</em><span>חצי שנה שהעסק שלכם הוא חלק מהבית.</span><a href="https://wa.me/972545431510?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%22%D7%A4%D7%9C%D7%98%D7%99%D7%A0%D7%94%22%20%D7%9C%D7%97%D7%A6%D7%99%20%D7%A9%D7%A0%D7%94.">לפרטים ולמחיר, צרו קשר ←</a></div>
           <div class="lux"><b>"יהלום"</b><em>שנה שלמה</em><span>שותפים לשנה שלמה, בתנאים הכי טובים שיש.</span><a href="https://wa.me/972545431510?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%97%D7%91%D7%99%D7%9C%D7%AA%20%22%D7%99%D7%94%D7%9C%D7%95%D7%9D%22%20%D7%9C%D7%A9%D7%A0%D7%94%20%D7%A9%D7%9C%D7%9E%D7%94.">לפרטים ולמחיר, צרו קשר ←</a></div>
         </div>
-        <a class="btn fill" href="#order" style="margin-top:14px">להזמנת פרסום, לחצו כאן</a>
+        <a class="btn fill" href="#order" style="margin-top:14px">לטופס בקשת הצעת מחיר</a>
         <a class="camplink" href="#campaign">רוצים חבילה משולבת שמותאמת בדיוק לעסק שלכם? לקמפיין מותאם ←</a>
         <h3 style="font-size:26px;margin:28px 0 12px">פרסום אסטרטגי</h3>
         <div class="scroll">
         <table class="price stack">
-          <thead><tr><th>מיקום</th><th>מידות במ״מ</th><th>מחיר</th></tr></thead>
+          <thead><tr><th>מיקום</th><th>מידות במ״מ</th></tr></thead>
           <tbody id="strat"></tbody>
         </table>
         </div>
         <ul class="spec">
-          <li>המחירים אינם כוללים מע"מ</li>
           <li>המבצעים מותנים בתשלום מראש על כל החבילה</li>
-          <li>המערכת רשאית לשנות את המחירים בכל עת. ט.ל.ח.</li>
         </ul>
         <div class="closing">
           <h3>הוראות סגירה</h3>
           <ol>
-            <li>מכינים את המודעה כקובץ <b>PDF</b>, במידות המדויקות לפי המחירון.</li>
+            <li>מכינים את המודעה כקובץ <b>PDF</b>, במידות המדויקות שבטבלאות.</li>
             <li>שולחים למייל <b dir="ltr">yk@yedionk.co.il</b> או בוואטסאפ <b dir="ltr">054-5431510</b>.</li>
             <li>מקפידים להגיע עד <b>יום רביעי</b>, אז העיתון נסגר לדפוס.</li>
           </ol>
@@ -557,8 +557,8 @@ header nav a:hover{background:rgba(255,255,255,.3)}
   <div class="wrap">
     <div class="head">
       <div>
-        <h2>הזמנת פרסום</h2>
-        <p class="lead">ממלאים כמה פרטים, רואים הערכת מחיר, ושולחים לנו בוואטסאפ או במייל. נחזור אליכם לאישור ולתיאום.</p>
+        <h2>בקשת הצעת מחיר</h2>
+        <p class="lead">ממלאים כמה פרטים ושולחים לנו בוואטסאפ או במייל. נחזור אליכם עם הצעת מחיר ונתאם את הפרסום.</p>
       </div>
     </div>
     <div class="ogrid">
@@ -593,12 +593,10 @@ header nav a:hover{background:rgba(255,255,255,.3)}
         <label>הערות<textarea id="o_note" placeholder="מה חשוב לכם שנדע?"></textarea></label>
       </form>
       <aside class="osum">
-        <h3>סיכום ההזמנה</h3>
-        <div id="o_est" class="est"></div>
-        <p class="note" id="o_estn"></p>
+        <h3>שליחת הבקשה</h3>
         <p class="err" id="o_err" role="alert"></p>
-        <a class="btn fill" id="o_wa" href="#">שליחת ההזמנה בוואטסאפ</a>
-        <a class="btn" id="o_em" href="#">שליחת ההזמנה במייל</a>
+        <a class="btn fill" id="o_wa" href="#">שליחת הבקשה בוואטסאפ</a>
+        <a class="btn" id="o_em" href="#">שליחת הבקשה במייל</a>
         <p class="note">יש מודעה מוכנה? אחרי השליחה בוואטסאפ פשוט צרפו את קובץ ה-PDF באותה שיחה.</p>
       </aside>
     </div>
@@ -627,7 +625,7 @@ header nav a:hover{background:rgba(255,255,255,.3)}
       <details open><summary>מתי יוצא העיתון?</summary><p>קולנו נסגר לדפוס בימי רביעי ומופץ בימי חמישי, כל שבוע, לקראת שבת.</p></details>
       <details><summary>איפה אפשר למצוא את העיתון?</summary><p>אלפי עותקים מחולקים בדיוור ישיר לתיבות הדואר, ועוד יותר מ-300 בתי כנסת, מקוואות ומרכזים מסחריים, בעיקר בנתניה, וגם ביישובי עמק חפר, בכפר יונה, באבן יהודה ובסביבה. הדיוור הישיר מגיע לריכוזים החרדיים בנתניה, ובקריית צאנז אנחנו העיתון הבלעדי בתיבות הדואר, בפיקוח רבני הקריה.</p></details>
       <details><summary>איך שולחים ידיעה, שמחה או כתבה?</summary><p>שלחו לכתובת המערכת yk@yedionk.co.il או בטופס שבעמוד. אפשר גם בדואר לת.ד. 16 נתניה.</p></details>
-      <details><summary>איך מפרסמים?</summary><p>המחירון המלא נמצא בסעיף הפרסום. פנו למערכת בנייד 050-4147007, בוואטסאפ 054-5431510 או במייל yk@yedionk.co.il. העיתון נסגר לדפוס בימי רביעי.</p></details>
+      <details><summary>איך מפרסמים?</summary><p>להצעת מחיר לחצו על "לקבלת הצעת מחיר" בסעיף הפרסום, או פנו למערכת בנייד 050-4147007, בוואטסאפ 054-5431510 או במייל yk@yedionk.co.il. העיתון נסגר לדפוס בימי רביעי.</p></details>
       <details><summary>מי עומד מאחורי העיתון?</summary><p>קולנו מופיע בפיקוח רבני העיר שליט"א. התכנים מובאים בפיקוח ועדה רוחנית.</p></details>
       <details><summary>האם המערכת אחראית על תוכן המודעות?</summary><p>לא. האחריות על תוכן המודעות היא על המפרסם בלבד.</p></details>
       <ul class="ways">
@@ -711,20 +709,19 @@ const $=s=>document.querySelector(s);
 const L=ISS[0].n;
 const dim=t=>t.replace(/[\d.]+×[\d.]+/g,m=>`<span dir="ltr">${m}</span>`);
 const PR=[
- ['עמוד שלם (בכל עמוד)','220×150',700,0,0],
- ['חצי עמוד','220×70 לאורך / 150×110 לרוחב',350,300,270],
- ['רבע עמוד','110×70',220,184,170],
- ['שמינית עמוד','70×50',120,85,75]];
+ ['עמוד שלם (בכל עמוד)','220×150'],
+ ['חצי עמוד','220×70 לאורך / 150×110 לרוחב'],
+ ['רבע עמוד','110×70'],
+ ['שמינית עמוד','70×50']];
 const ST=[
- ['עמוד שער','115×150','850 ₪'],
- ['עמוד גב','עמוד מלא','800 ₪'],
- ['דאבל אמצע','313×214.6','1,200 ₪'],
- ['קוביה בשער','30×30','100 ₪ לפרסום (מינימום 6)'],
- ['שמינית בשער','70×50','200 ₪ לפרסום (מינימום 6)'],
- ['קוביה כפולה','30×60','200 ₪ לפרסום (מינימום 6)']];
-const H=['גודל','מידות במ״מ','פרסום חד-פעמי'];
-$('#prices').innerHTML=PR.map(r=>`<tr><td>${r[0]}</td><td data-l="${H[1]}">${dim(r[1])}</td><td class="n" data-l="${H[2]}">${r[2]} ₪</td></tr>`).join('');
-$('#strat').innerHTML=ST.map(r=>`<tr><td>${r[0]}</td><td data-l="מידות במ״מ">${dim(r[1])}</td><td class="n" data-l="מחיר">${r[2]}</td></tr>`).join('');
+ ['עמוד שער','115×150'],
+ ['עמוד גב','עמוד מלא'],
+ ['דאבל אמצע','313×214.6'],
+ ['קוביה בשער','30×30'],
+ ['שמינית בשער','70×50'],
+ ['קוביה כפולה','30×60']];
+$('#prices').innerHTML=PR.map(r=>`<tr><td>${r[0]}</td><td data-l="מידות במ״מ">${dim(r[1])}</td></tr>`).join('');
+$('#strat').innerHTML=ST.map(r=>`<tr><td>${r[0]}</td><td data-l="מידות במ״מ">${dim(r[1])}</td></tr>`).join('');
 
 const src=(n,i)=>`p/${n}/p-${String(i).padStart(2,'0')}.jpg`;
 let cur=null,idx=0;
@@ -890,51 +887,30 @@ $('#form').addEventListener('submit',e=>e.preventDefault());
 load(L);
 {
 const SZ=[
- {n:'עמוד שלם (בכל עמוד)',t:[700,0,0]},
- {n:'חצי עמוד',t:[350,300,270]},
- {n:'רבע עמוד',t:[220,184,170]},
- {n:'שמינית עמוד',t:[120,85,75]},
- {n:'עמוד שער',f:850},
- {n:'עמוד גב',f:800},
- {n:'דאבל אמצע',f:1200},
- {n:'קוביה בשער',per:100,min:6},
- {n:'שמינית בשער',per:200,min:6},
- {n:'קוביה כפולה',per:200,min:6}];
+ {n:'עמוד שלם (בכל עמוד)'},
+ {n:'חצי עמוד'},
+ {n:'רבע עמוד'},
+ {n:'שמינית עמוד'},
+ {n:'עמוד שער'},
+ {n:'עמוד גב'},
+ {n:'דאבל אמצע'},
+ {n:'קוביה בשער'},
+ {n:'שמינית בשער'},
+ {n:'קוביה כפולה'}];
 const o=id=>document.getElementById(id);
 o('o_size').innerHTML=SZ.map((z,i)=>`<option value="${i}">${z.n}</option>`).join('')+'<option value="x">עוד לא יודע / ייעוץ</option>';
-const nf=n=>n.toLocaleString('he-IL',{maximumFractionDigits:2});
-const VAT=0.18;
-const vat=a=>{const v=Math.round(a*VAT*100)/100;return{v,tot:Math.round((a+v)*100)/100}};
 const WA='972545431510',MAIL='yk@yedionk.co.il';
-function calc(){
-  const pk=o('o_pack').value,zi=o('o_size').value,z=SZ[+zi];
-  if(pk!=='1')return{txt:'מחיר חבילה',sub:'נחזור אליכם עם הצעה משתלמת לחבילה'};
-  if(zi==='x')return{txt:'נתאים לכם',sub:'נחזור אליכם עם המלצה והצעת מחיר'};
-  const c=+pk;
-  if(z.t){const per=z.t[c==1?0:c==6?1:2];return{amt:per*c,txt:nf(per*c)+' ₪',sub:`${c} ${c==1?'פרסום':'פרסומים'} × ${nf(per)} ₪ לפרסום`}}
-  if(z.f){if(c==1)return{amt:z.f,txt:nf(z.f)+' ₪',sub:'פרסום בודד'};return{txt:'לפי פנייה',sub:'לחבילה במיקום הזה נחזור אליכם עם הצעה'}}
-  const n=Math.max(c,z.min);return{amt:z.per*n,txt:nf(z.per*n)+' ₪',sub:`${n} פרסומים × ${nf(z.per)} ₪ (מינימום ${z.min})`};
-}
-function text(e){
+function text(){
   const v=id=>o(id).value.trim();
   const pk=o('o_pack').selectedOptions[0].textContent.trim(),sz=o('o_size').selectedOptions[0].textContent.trim();
-  return `הזמנת פרסום – ידיעון קהילתי קולנו\n\nעסק: ${v('o_biz')}\nאיש קשר: ${v('o_name')}\nטלפון: ${v('o_phone')}`+(v('o_mail')?`\nמייל: ${v('o_mail')}`:'')+
-   `\n\nחבילה: ${pk}\nגודל ומיקום: ${sz}\nהתחלה: ${o('o_when').value}\nמודעה: ${o('o_ad').value}`+(e.amt?`\nלפני מע"מ: ${nf(e.amt)} ₪ (${e.sub})\nמע"מ 18%: ${nf(vat(e.amt).v)} ₪\nסה"כ כולל מע"מ: ${nf(vat(e.amt).tot)} ₪`:`\nהערכת מחיר: ${e.txt} (${e.sub})`)+(o('o_ad').selectedIndex===1?'\n(לא כולל עיצוב המודעה – המחיר הסופי בהתאם)':'')+(v('o_note')?`\n\nהערות: ${v('o_note')}`:'');
+  return `בקשת הצעת מחיר – ידיעון קהילתי קולנו\n\nעסק: ${v('o_biz')}\nאיש קשר: ${v('o_name')}\nטלפון: ${v('o_phone')}`+(v('o_mail')?`\nמייל: ${v('o_mail')}`:'')+
+   `\n\nחבילה: ${pk}\nגודל ומיקום: ${sz}\nהתחלה: ${o('o_when').value}\nמודעה: ${o('o_ad').value}`+(v('o_note')?`\n\nהערות: ${v('o_note')}`:'');
 }
 function upd(){
   if(['o_biz','o_name','o_phone'].every(id=>o(id).value.trim()))o('o_err').textContent='';
-  const e=calc();
-  o('o_est').innerHTML='';const b=document.createElement('span');const sm=document.createElement('small');
-  if(e.amt){const x=vat(e.amt);b.textContent=nf(x.tot)+' ₪';sm.textContent='כולל מע"מ';const bd=document.createElement('div');bd.className='vatb';
-    [['לפני מע"מ',nf(e.amt)+' ₪'],['מע"מ 18%',nf(x.v)+' ₪'],['',e.sub]].forEach(([k,val])=>{const r=document.createElement('div');if(k){const a=document.createElement('span');a.textContent=k;const c=document.createElement('b');c.textContent=val;r.append(a,c)}else{r.className='vsub';r.textContent=val}bd.append(r)});
-    o('o_est').append(b,sm,bd)}
-  else{b.textContent=e.txt;sm.textContent=e.sub;o('o_est').append(b,sm)}
-  const des=o('o_ad').selectedIndex===1;
-  o('o_estn').textContent=(e.amt?'הערכה בלבד. המחיר הסופי ייקבע באישור ההזמנה.':'')+(des?' המחיר אינו סופי: עלות עיצוב המודעה תתווסף בהתאם להיקף העבודה.':'');
-  o('o_estn').classList.toggle('warn',des);
-  const t=text(e);
+  const t=text();
   o('o_wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(t);
-  o('o_em').href='mailto:'+MAIL+'?subject='+encodeURIComponent('הזמנת פרסום – '+(o('o_biz').value.trim()||'קולנו'))+'&body='+encodeURIComponent(t);
+  o('o_em').href='mailto:'+MAIL+'?subject='+encodeURIComponent('בקשת הצעת מחיר – '+(o('o_biz').value.trim()||'קולנו'))+'&body='+encodeURIComponent(t);
 }
 function guard(ev){
   const miss=[['o_biz','שם העסק'],['o_name','איש קשר'],['o_phone','טלפון']].filter(([id])=>!o(id).value.trim()).map(x=>x[1]);

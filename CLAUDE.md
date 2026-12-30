@@ -34,10 +34,10 @@
 4. לפני ה-push לבדוק מקומית: `python3 tools/check_site.py --no-browser` ואז `python3 tools/build_site.py /tmp/_site` (הבנייה מדפיסה מה יתפרסם; יעד שכבר קיים — למחוק או לבחור שם אחר). אחרי עדכון הלוח לוודא ש-`?v=` שווה למספר הגיליון החדש, אחרת הבדיקה נכשלת.
 5. commit + push ל-main. האתר מתעדכן תוך 1–2 דקות.
 
-## בדיקות אוטומטיות (שלב א)
-- `.github/workflows/site.yml` רץ בכל push ל-main ובכל Pull Request: בודק את המאגר (`tools/check_site.py`), בונה את תיקיית הפרסום (`tools/build_site.py`) ובודק גם אותה בדפדפן. תוצאות: GitHub → Actions → "בדיקות האתר". אין בו שלב פרסום ואין אפשרות לדלג על בדיקות.
-- כרגע האתר עדיין מתפרסם ישירות מהענף `main` (Deploy from a branch) — ה-workflow לא משנה את זה. שלב ב (פרסום דרך workflow עם רשימה מותרת) טרם בוצע ודורש אישור נפרד של שמואל.
-- רשימת הקבצים המותרים לפרסום נמצאת ב-`tools/build_site.py` (`ALLOW`): index.html, accessibility.html, pageflip.js, banner.jpg, logo.png, logos/*.png|jpg, luach/luach.jpg, mishnayot/index.html, p/<מספר גיליון>/p-NN.jpg. פנימיים (`INTERNAL`): CLAUDE.md, tools/, .github/. קובץ חדש שלא באף רשימה עוצר את הבנייה — להחליט במודע לאיזו רשימה להוסיף אותו.
+## בדיקות (ידניות בלבד)
+- ההרצה האוטומטית ב-GitHub הוסרה (החלטת שמואל, 31.12) — חוזרים לשיטה הרגילה: commit + push ל-main, והאתר מתפרסם מהענף.
+- הכלים נשארו להרצה ידנית לפני דחיפה: `python3 -I tools/check_site.py` ו-`python3 tools/build_site.py /tmp/_site`. רשימת הקבצים המותרים ב-`tools/build_site.py` (`ALLOW`).
+- פרסום דרך workflow עם רשימה מותרת (שלב ב) — לא בוצע, ודורש אישור נפרד.
 
 ## החלטות קבועות (לא לשנות בלי לשאול)
 - וואטסאפ: כל כפתורי פרסום/קמפיין/חבילות/טופס הזמנה → 054-5431510. טופס "כתבו למערכת" → 052-7690821. הצטרפות לקבוצה → https://chat.whatsapp.com/IjbyfNyrpTPA6Lxpn11x4V

@@ -218,12 +218,17 @@ details p{margin:0 0 12px;color:var(--soft)}
 .chips li.main{background:var(--red);border-color:var(--red);color:#fff}
 @media(max-width:760px){.why{grid-template-columns:1fr}}
 .lg{background:var(--bg)}
-.lgg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-@media(max-width:900px){.lgg{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:520px){.lgg{grid-template-columns:repeat(2,1fr)}}
-.lgg{list-style:none;margin:0;padding:0}
-.lgg li{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px}
-.lgg img{max-width:100%;max-height:100%;object-fit:contain}
+.lgm{direction:ltr;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.lgrow{overflow:hidden}
+.lgtrack{display:flex;width:max-content;animation:lgmove 70s linear infinite}
+.lgrow.rev .lgtrack{animation-direction:reverse}
+.lgrow:nth-child(2) .lgtrack{animation-duration:85s}
+.lgm.stop .lgtrack,.lgm:hover .lgtrack,.lgm:focus-within .lgtrack{animation-play-state:paused}
+@keyframes lgmove{to{transform:translateX(-50%)}}
+.lgtrack div{flex:0 0 150px;margin-right:12px;display:flex;align-items:center;justify-content:center;height:112px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.lgtrack img{max-width:100%;max-height:100%;object-fit:contain}
+.lgpause{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.lgtrack{animation:none}.lgrow{overflow-x:auto}.lgpause{display:none}}
 .clients{background:var(--card)}
 .packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .packs div{border:2px solid var(--ink);border-radius:12px;padding:12px 14px}
@@ -454,7 +459,8 @@ header nav a:hover{background:rgba(255,255,255,.3)}
     <div class="head">
       <div><h2>בין לקוחותינו</h2><p class="lead">עסקים וארגונים שמפרסמים אצלנו.</p></div>
     </div>
-    <ul class="lgg" id="lgg" aria-label="לוגואים של מפרסמים"></ul>
+    <div class="lgm" id="lgm" role="group" aria-label="לוגואים של מפרסמים"></div>
+    <button class="btn lgpause" id="lgpause" type="button" aria-pressed="false">עצירת התנועה</button>
   </div>
 </section>
 
@@ -862,7 +868,10 @@ function openLuach(){lbOp=document.activeElement;const lb=$('#lb');$('#lbi').src
 $('#lpic').onclick=openLuach;
 $('#lwa').href='https://wa.me/972545431510?text='+encodeURIComponent('שלום, אני רוצה להזמין מודעה בלוח ידיעון.\nנוסח המודעה: ');
 const LG=[{n:'הרבנות הראשית, המועצה הדתית נתניה',f:'rabanut.png'},{n:'עיריית נתניה',f:'netanya.png'},{n:'מרכז קהילתי מזרח נתניה',f:'mizrach.png'},{n:'טוב לב, קופת הצדקה המרכזית',f:'tovlev.png'},{n:'הרשות החרדית',f:'haredit.png'},{n:'Be Shik',f:'beshik.png'},{n:'נטו חיסכון',f:'netochisachon.png'},{n:'מכבי שירותי בריאות',f:'maccabi.png'},{n:'קידישיק',f:'kidishik.png'},{n:'פייגיס וויגס',f:'faigys.png'},{n:'פרימרוז',f:'primrose.png'},{n:'מקסיגו',f:'maxigo.png'},{n:'הונבק',f:'honback.png'},{n:'מרכז הספות',f:'lg14.png'},{n:'רמי לוי תקשורת',f:'lg15.png'},{n:'לאומית',f:'lg16.png'},{n:'WIGBOX רשת הפאות',f:'lg17.png'},{n:'ערכים',f:'lg18.png'},{n:'מרכז עילאי',f:'lg19.png'},{n:'כיוון נתניה',f:'lg20.png'},{n:'מסילה',f:'lg21.png'},{n:'השולחן הנוצץ',f:'lg22.png'},{n:'דרמון הסעות',f:'lg23.png'},{n:'אפיקים',f:'lg24.png'},{n:'גן חב"ד',f:'lg25.png'},{n:'מעלות',f:'lg26.png'},{n:'Carmit Cohen',f:'lg27.png'},{n:'MIDI',f:'lg28.png'},{n:'FineTop',f:'lg29.png'},{n:'Roses Plus',f:'lg30.png'},{n:'VISTA',f:'lg31.png'},{n:'ST',f:'lg32.png'},{n:'הידון-טק',f:'lg33.png'},{n:'רוחי זילבר',f:'lg34.png'},{n:'היהלום שברהיט',f:'lg35.png'},{n:'רגעים',f:'lg36.png'},{n:'פרח ישראל',f:'lg37.png'},{n:'אופטימקס',f:'lg38.png'},{n:'Sparta',f:'lg39.png'},{n:'Colors',f:'lg40.png'},{n:'Pint',f:'lg41.png'},{n:'Simply Home',f:'lg42.png'},{n:'הדר ישראל',f:'lg43.png'},{n:'Horizons',f:'lg44.png'},{n:'פסיפס',f:'lg45.png'},{n:'Jet Coats',f:'lg46.png'},{n:'מפרסם',f:'lg47.png'},{n:'Be First Fancy',f:'lg48.png'},{n:'התקשרות',f:'lg49.png'},{n:'יעקובוביץ',f:'lg50.png'},{n:'Swan',f:'lg51.png'},{n:'פרידמאן\'ס',f:'lg52.png'},{n:'Skyon',f:'lg53.png'},{n:'Prestige',f:'lg54.png'},{n:'כללית',f:'lg55.png'},{n:'Aminov Optics',f:'lg56.png'},{n:'אורחות יצחק',f:'lg57.png'}];
-$('#lgg').innerHTML=LG.map(x=>`<li><img loading="lazy" src="logos/${x.f}" alt="${x.n}"></li>`).join('');
+(function(){const R=3,rows=[[],[],[]];LG.forEach((x,i)=>rows[i%R].push(x));
+const it=(x,h)=>`<div${h?' aria-hidden="true"':''}><img loading="lazy" src="logos/${x.f}" alt="${h?'':x.n}"></div>`;
+$('#lgm').innerHTML=rows.map((r,k)=>{const one=r.map(x=>it(x)).join('');const two=r.map(x=>it(x,1)).join('');return `<div class="lgrow${k==1?' rev':''}"><div class="lgtrack">${one}${two}</div></div>`}).join('');
+const m=$('#lgm'),b=$('#lgpause');b.onclick=()=>{const st=m.classList.toggle('stop');b.setAttribute('aria-pressed',st);b.textContent=st?'הפעלת התנועה':'עצירת התנועה'}})();
 const f=['#fn','#fp','#ft','#fm'].map(s=>$(s));
 function msg(){
   const [n,p,t,m]=f.map(x=>x.value.trim());

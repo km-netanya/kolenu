@@ -218,15 +218,13 @@ details p{margin:0 0 12px;color:var(--soft)}
 .chips li.main{background:var(--red);border-color:var(--red);color:#fff}
 @media(max-width:760px){.why{grid-template-columns:1fr}}
 .lg{background:var(--bg)}
-.lgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.lgg a,.lgg div{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;transition:transform .2s,box-shadow .2s}
-.lgg a:hover{transform:translateY(-3px);box-shadow:0 10px 20px -10px #0006}
+.lgg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+@media(max-width:900px){.lgg{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.lgg{grid-template-columns:repeat(2,1fr)}}
+.lgg{list-style:none;margin:0;padding:0}
+.lgg li{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px}
 .lgg img{max-width:100%;max-height:100%;object-fit:contain}
 .clients{background:var(--card)}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 14px}
-.rail button{flex:0 0 auto;width:150px;padding:0;border:0;background:#fff;cursor:pointer;border-radius:3px;box-shadow:0 8px 18px -8px #0007;scroll-snap-align:start;transition:transform .2s}
-.rail button:hover{transform:translateY(-4px)}
-.rail img{width:150px;aspect-ratio:688/1000;object-fit:cover;border-radius:3px}
 .packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .packs div{border:2px solid var(--ink);border-radius:12px;padding:12px 14px}
 .packs div.hl{background:var(--yel);border-color:var(--yel);color:#111}
@@ -451,21 +449,12 @@ header nav a:hover{background:rgba(255,255,255,.3)}
   </div>
 </section>
 
-<section class="band lg" id="lg" hidden>
+<section class="band clients lg" id="lg">
   <div class="wrap">
     <div class="head">
-      <div><h2>המפרסמים שלנו</h2><p class="lead">עסקים וארגונים שמפרסמים אצלנו שבוע אחרי שבוע.</p></div>
+      <div><h2>בין לקוחותינו</h2><p class="lead">עסקים וארגונים שמפרסמים אצלנו.</p></div>
     </div>
-    <div class="lgg" id="lgg"></div>
-  </div>
-</section>
-
-<section class="band clients">
-  <div class="wrap">
-    <div class="head">
-      <div><h2>בין לקוחותינו</h2><p class="lead">מודעות מהגיליון האחרון. לחיצה על מודעה מגדילה אותה.</p></div>
-    </div>
-    <div class="rail" id="rail"></div>
+    <ul class="lgg" id="lgg" aria-label="לוגואים של מפרסמים"></ul>
   </div>
 </section>
 
@@ -872,12 +861,8 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#lb').hidden)clo
 function openLuach(){lbOp=document.activeElement;const lb=$('#lb');$('#lbi').src='luach/luach.jpg?v=1085';$('#lbi').alt='לוח ידיעון';$('#lbt').textContent='לוח ידיעון';lb.classList.remove('z');$('#lbz').textContent='הגדלה';$('#lbgo').parentNode.style.display='none';lb.hidden=false;$('#lbsc').scrollTop=0;document.body.style.overflow='hidden';$('#lbx').focus()}
 $('#lpic').onclick=openLuach;
 $('#lwa').href='https://wa.me/972545431510?text='+encodeURIComponent('שלום, אני רוצה להזמין מודעה בלוח ידיעון.\nנוסח המודעה: ');
-const LG=[{n:'הדפוס המגנטון',f:'hamagneton.png'},{n:'גלאספיק',f:'glasspic.png'},{n:'הרבנות הראשית, המועצה הדתית נתניה',f:'rabanut.png'},{n:'עיריית נתניה',f:'netanya.png'},{n:'מרכז קהילתי מזרח נתניה',f:'mizrach.png'},{n:'טוב לב, קופת הצדקה המרכזית',f:'tovlev.png'},{n:'הרשות החרדית',f:'haredit.png'},{n:'Be Shik, הדפסות מתוקות',f:'beshik.png'},{n:'נטו חיסכון',f:'netochisachon.png'},{n:'מכבי שירותי בריאות',f:'maccabi.png'},{n:'קידישיק',f:'kidishik.png'},{n:'פייגיס וויגס',f:'faigys.png'},{n:'פרימרוז',f:'primrose.png'},{n:'מקסיגו',f:'maxigo.png'},{n:'הונבק פיננסים',f:'honback.png'}];
-const SHOWLG=false;
-if(SHOWLG&&LG.length){$('#lgg').innerHTML=LG.map(x=>x.u?`<a href="${x.u}" target="_blank" rel="noopener" aria-label="${x.n} (נפתח בחלון חדש)"><img loading="lazy" src="logos/${x.f}" alt="${x.n}"></a>`:`<div><img loading="lazy" src="logos/${x.f}" alt="${x.n}"></div>`).join('');$('#lg').hidden=false}
-const ADS=[2,3,8,9,11,17,18,19,20,23,31,32,37];
-$('#rail').innerHTML=ADS.map(p=>`<button data-pg="${p}" aria-label="הגדלת מודעה בעמוד ${p}"><img loading="lazy" src="${src(L,p)}" alt=""></button>`).join('');
-$('#rail').onclick=e=>{const b=e.target.closest('button');if(b)openLB(L,+b.dataset.pg)};
+const LG=[{n:'הרבנות הראשית, המועצה הדתית נתניה',f:'rabanut.png'},{n:'עיריית נתניה',f:'netanya.png'},{n:'מרכז קהילתי מזרח נתניה',f:'mizrach.png'},{n:'טוב לב, קופת הצדקה המרכזית',f:'tovlev.png'},{n:'הרשות החרדית',f:'haredit.png'},{n:'Be Shik',f:'beshik.png'},{n:'נטו חיסכון',f:'netochisachon.png'},{n:'מכבי שירותי בריאות',f:'maccabi.png'},{n:'קידישיק',f:'kidishik.png'},{n:'פייגיס וויגס',f:'faigys.png'},{n:'פרימרוז',f:'primrose.png'},{n:'מקסיגו',f:'maxigo.png'},{n:'הונבק',f:'honback.png'},{n:'מרכז הספות',f:'lg14.png'},{n:'רמי לוי תקשורת',f:'lg15.png'},{n:'לאומית',f:'lg16.png'},{n:'WIGBOX רשת הפאות',f:'lg17.png'},{n:'ערכים',f:'lg18.png'},{n:'מרכז עילאי',f:'lg19.png'},{n:'כיוון נתניה',f:'lg20.png'},{n:'מסילה',f:'lg21.png'},{n:'השולחן הנוצץ',f:'lg22.png'},{n:'דרמון הסעות',f:'lg23.png'},{n:'אפיקים',f:'lg24.png'},{n:'גן חב"ד',f:'lg25.png'},{n:'מעלות',f:'lg26.png'},{n:'Carmit Cohen',f:'lg27.png'},{n:'MIDI',f:'lg28.png'},{n:'FineTop',f:'lg29.png'},{n:'Roses Plus',f:'lg30.png'},{n:'VISTA',f:'lg31.png'},{n:'ST',f:'lg32.png'},{n:'הידון-טק',f:'lg33.png'},{n:'רוחי זילבר',f:'lg34.png'},{n:'היהלום שברהיט',f:'lg35.png'},{n:'רגעים',f:'lg36.png'},{n:'פרח ישראל',f:'lg37.png'},{n:'אופטימקס',f:'lg38.png'},{n:'Sparta',f:'lg39.png'},{n:'Colors',f:'lg40.png'},{n:'Pint',f:'lg41.png'},{n:'Simply Home',f:'lg42.png'},{n:'הדר ישראל',f:'lg43.png'},{n:'Horizons',f:'lg44.png'},{n:'פסיפס',f:'lg45.png'},{n:'Jet Coats',f:'lg46.png'},{n:'מפרסם',f:'lg47.png'},{n:'Be First Fancy',f:'lg48.png'},{n:'התקשרות',f:'lg49.png'},{n:'יעקובוביץ',f:'lg50.png'},{n:'Swan',f:'lg51.png'},{n:'פרידמאן\'ס',f:'lg52.png'},{n:'Skyon',f:'lg53.png'},{n:'Prestige',f:'lg54.png'},{n:'כללית',f:'lg55.png'},{n:'Aminov Optics',f:'lg56.png'},{n:'אורחות יצחק',f:'lg57.png'}];
+$('#lgg').innerHTML=LG.map(x=>`<li><img loading="lazy" src="logos/${x.f}" alt="${x.n}"></li>`).join('');
 const f=['#fn','#fp','#ft','#fm'].map(s=>$(s));
 function msg(){
   const [n,p,t,m]=f.map(x=>x.value.trim());

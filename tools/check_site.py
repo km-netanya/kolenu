@@ -95,7 +95,7 @@ for name, pages in (('ART', [a['pg'] for a in ART]), ('WK', [w['pg'] for w in WK
 if len(set(ADS)) != len(ADS): err('נתונים', 'ADS: עמוד כפול')
 if set(ADS) & {w['pg'] for w in WK}: err('נתונים', 'ADS ו-WK חופפים')
 if ART and not ART[0].get('big'): err('נתונים', 'הכתבה הראשונה ב-ART חייבת big:1')
-if len(ADS) != 13: warn('נתונים', f'ADS מכיל {len(ADS)} עמודים (הנוהל: 13)')
+if ADS and len(ADS) != 13: warn('נתונים', f'ADS מכיל {len(ADS)} עמודים (הנוהל: 13)')
 html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 vs = re.findall(r'luach/luach\.jpg(\?v=\d+)?', html)
 if not vs or any(v != f'?v={LATEST}' for v in vs): err('נתונים', f'גרסת הלוח (?v=) חייבת להיות {LATEST}: נמצא {vs}')
